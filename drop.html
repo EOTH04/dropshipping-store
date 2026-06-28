@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyanStore - Dropshipping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-white border-b border-cyan-100 sticky top-0 z-40 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black text-cyan-600 tracking-wider">CYAN<span class="text-gray-900">STORE</span></a>
+            
+            <div class="flex items-center space-x-6">
+                <button onclick="toggleModal('adminModal')" class="text-sm font-medium text-gray-600 hover:text-cyan-600 transition">
+                    <i class="fa-solid fa-lock-open mr-1"></i> Painel Admin
+                </button>
+                <button onclick="toggleModal('loginModal')" class="text-sm font-medium text-gray-600 hover:text-cyan-600 transition">
+                    <i class="fa-solid fa-user mr-1"></i> Login
+                </button>
+                <button onclick="toggleModal('cartModal')" class="relative text-cyan-600 hover:text-cyan-700 transition p-2">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-12">
+
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-4 border-l-4 border-cyan-500 pl-2">🔥 Mais Vendidos</h2>
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r mapping from-cyan-500 to-cyan-700 text-white p-8 md:p-12 shadow-lg">
+                <div id="carousel-content" class="transition-all duration-500 transform">
+                    <span class="bg-white text-cyan-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Destaque da Semana</span>
+                    <h3 id="carousel-title" class="text-3xl md:text-4xl font-extrabold mt-2">Carregador Ultra Rápido 65W</h3>
+                    <p id="carousel-desc" class="mt-2 text-cyan-100 max-w-md">Carregue todos os seus dispositivos em tempo recorde com tecnologia de ponta.</p>
+                    <button class="mt-6 bg-white text-cyan-600 font-bold px-6 py-3 rounded-xl shadow hover:bg-cyan-50 transition">Garantir o meu</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-6 border-l-4 border-cyan-500 pl-2">📦 Nossos Produtos</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                </div>
+        </section>
+
+    </main>
+
+    <div id="loginModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-xl font-bold mb-4 text-gray-900">Entrar na sua Conta</h3>
+            <form class="space-y-4" onsubmit="event.preventDefault(); alert('Login simulado com sucesso!'); toggleModal('loginModal');">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                    <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500">
+                </div>
+                <button type="submit" class="w-full bg-cyan-600 text-white font-bold py-2.5 rounded-xl hover:bg-cyan-700 transition shadow">Acessar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cartModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 shadow-2xl flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-cart-shopping text-cyan-600 mr-2"></i>Seu Carrinho</h3>
+                    <button onclick="toggleModal('cartModal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div id="cart-items" class="space-y-4 overflow-y-auto max-h-[60vh]">
+                    <p class="text-gray-500 text-center py-8">Seu carrinho está vazio.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-4">
+                <div class="flex justify-between text-lg font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total" class="text-cyan-600">R$ 0,00</span>
+                </div>
+                <button onclick="alert('Checkout integrado nas próximas fases!')" class="w-full bg-cyan-600 text-white font-bold py-3 rounded-xl hover:bg-cyan-700 transition shadow text-center block">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="toggleModal('adminModal'); resetAdminForm();" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+            <h3 class="text-xl font-bold mb-2 text-gray-900">Painel do Administrador</h3>
+            <p class="text-sm text-gray-500 mb-4">Para testar a segurança, use a senha de administrador: <code class="bg-gray-100 px-1 py-0.5 rounded text-cyan-600 font-mono">admin123</code></p>
+            
+            <div id="admin-auth-section" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Chave de Acesso Admin</label>
+                    <input type="password" id="admin-key" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500" placeholder="Digite a senha master">
+                </div>
+                <button onclick="verifyAdmin()" class="w-full bg-gray-900 text-white font-bold py-2.5 rounded-xl hover:bg-gray-800 transition">Verificar Permissão</button>
+            </div>
+
+            <form id="admin-form" class="hidden space-y-4" onsubmit="addNewProduct(event)">
+                <div class="bg-green-50 text-green-700 p-3 rounded-xl text-xs font-semibold mb-2"><i class="fa-solid fa-circle-check mr-1"></i> Permissão concedida! Você pode adicionar produtos.</div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nome do Produto</label>
+                    <input type="text" id="prod-title" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+                    <textarea id="prod-desc" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500 rows="2"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preço (R$)</label>
+                        <input type="number" id="prod-price" step="0.01" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto do Produto</label>
+                        <input type="file" id="prod-img-file" accept="image/*" required class="w-full px-3 py-1.5 border border-gray-300 rounded-xl focus:outline-none focus:border-cyan-500 file:mr-4 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-cyan-600 text-white font-bold py-2.5 rounded-xl hover:bg-cyan-700 transition shadow">Publicar Produto</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Banco de dados simulado inicial (Local Storage serve para guardar o que você adicionar)
+        let initialProducts = [
+            { id: 1, title: "Fone de Ouvido Bluetooth Pro", price: 189.90, desc: "Isolamento acústico ativo e bateria de 30 horas.", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" },
+            { id: 2, title: "Relógio Smartwatch Sport", price: 249.99, desc: "Monitor cardíaco, GPS integrado e à prova d'água.", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" },
+            { id: 3, title: "Teclado Mecânico RGB", price: 310.00, desc: "Switches altamente responsivos e iluminação customizável.", img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('dropship_products')) || initialProducts;
+        let cart = [];
+
+        // Inicializar a vitrine
+        let isAdminLogged = false; // Controle se o admin está autenticado ou não
+
+// Inicializar a vitrine
+function renderProducts() {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = products.map(p => `
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between relative">
+            
+            <button onclick="openEditModal(${p.id})" class="${isAdminLogged ? '' : 'hidden'} absolute top-2 right-2 bg-yellow-500 hover:bg-yellow-600 text-white w-8 h-8 rounded-full flex items-center justify-center shadow transition z-10" title="Editar Produto">
+                <i class="fa-solid fa-pen text-xs"></i>
+            </button>
+
+            <div>
+                <img src="${p.img}" alt="${p.title}" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="font-bold text-gray-900 text-base line-clamp-1">${p.title}</h3>
+                <p class="text-xs text-gray-500 mt-1 line-clamp-2">${p.desc}</p>
+                <div class="text-lg font-black text-cyan-600 mt-3">R$ ${p.price.toFixed(2)}</div>
+                
+                <div class="mt-3 pt-3 border-t border-gray-50">
+                    <div class="flex gap-1 text-xs">
+                        <input type="text" placeholder="CEP" id="cep-${p.id}" class="w-20 px-1.5 py-0.5 border border-gray-200 rounded text-center focus:outline-none focus:border-cyan-500">
+                        <button onclick="calculateShipping(${p.id})" class="bg-gray-100 hover:bg-cyan-50 hover:text-cyan-600 text-gray-600 px-2 py-0.5 rounded transition font-medium text-[11px]">Calcular</button>
+                    </div>
+                    <div id="shipping-result-${p.id}" class="text-[11px] text-green-600 mt-1 font-medium hidden"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-5 gap-2 mt-4">
+                <button onclick="addToCart(${p.id})" class="col-span-4 bg-cyan-600 text-white font-bold text-xs py-2.5 rounded-xl hover:bg-cyan-700 transition flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-cart-plus"></i> Carrinho
+                </button>
+                <button onclick="alert('Compra imediata processada!')" class="col-span-1 bg-gray-900 text-white hover:bg-cyan-600 rounded-xl transition flex items-center justify-center text-xs" title="Comprar Agora">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+        // Modais
+        function toggleModal(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+      // Permissão de Administrador
+function verifyAdmin() {
+    const key = document.getElementById('admin-key').value;
+    if(key === 'admin123') {
+        isAdminLogged = true; // Ativa o modo administrador
+        document.getElementById('admin-auth-section').classList.add('hidden');
+        document.getElementById('admin-form').classList.remove('hidden');
+        renderProducts(); // Recarrega a vitrine para mostrar os botões de editar
+    } else {
+        alert('Acesso Negado! Senha incorreta.');
+    }
+}
+
+       // Adicionar Novo Produto (Fluxo Admin com Upload de Imagem)
+function addNewProduct(e) {
+    e.preventDefault();
+    
+    const fileInput = document.getElementById('prod-img-file');
+    const file = fileInput.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+        
+        // Quando o navegador terminar de ler a imagem, ele executa isso:
+        reader.onload = function(event) {
+            const base64Image = event.target.result; // Aqui está a imagem convertida em texto
+
+            const newProd = {
+                id: Date.now(),
+                title: document.getElementById('prod-title').value,
+                desc: document.getElementById('prod-desc').value,
+                price: parseFloat(document.getElementById('prod-price').value),
+                img: base64Image // Salva a imagem convertida
+            };
+
+            products.push(newProd);
+            localStorage.setItem('dropship_products', JSON.stringify(products));
+            
+            renderProducts(); // Atualiza a vitrine na tela
+            document.getElementById('admin-form').reset();
+            toggleModal('adminModal');
+            alert('Produto adicionado com sucesso com a nova imagem!');
+        };
+
+        let currentEditingProductId = null; // Guarda o ID do produto que está sendo editado
+
+// Função para abrir o painel em modo de edição com os dados antigos
+function openEditModal(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    currentEditingProductId = id;
+
+    // Preenche o formulário com os dados atuais do produto
+    document.getElementById('prod-title').value = product.title;
+    document.getElementById('prod-desc').value = product.desc;
+    document.getElementById('prod-price').value = product.price;
+    
+    // O campo de arquivo não pode ter o valor forçado por segurança, 
+    // então avisamos que se deixar em branco, manterá a imagem antiga.
+    document.getElementById('prod-img-file').required = false; 
+
+    // Altera o texto do botão do formulário para "Salvar Alterações"
+    const submitBtn = document.querySelector('#admin-form button[type="submit"]');
+    submitBtn.innerText = "Salvar Alterações";
+    submitBtn.className = "w-full bg-yellow-500 text-white font-bold py-2.5 rounded-xl hover:bg-yellow-600 transition shadow";
+
+    // Altera o título do Modal para "Editando Produto"
+    document.querySelector('#adminModal h3').innerText = "Editando Produto";
+
+    // Abre o modal
+    document.getElementById('adminModal').classList.remove('hidden');
+}
+
+// Modificar a lógica de salvar para entender se está Criando ou Editando
+// Substitua a sua função addNewProduct antiga por esta versão inteligente:
+function addNewProduct(e) {
+    e.preventDefault();
+    
+    const title = document.getElementById('prod-title').value;
+    const desc = document.getElementById('prod-desc').value;
+    const price = parseFloat(document.getElementById('prod-price').value);
+    const fileInput = document.getElementById('prod-img-file');
+    const file = fileInput.files[0];
+
+    // Função interna para salvar os dados de fato
+    const save = (imageSrc) => {
+        if (currentEditingProductId) {
+            // MODO EDIÇÃO
+            const index = products.findIndex(p => p.id === currentEditingProductId);
+            products[index].title = title;
+            products[index].desc = desc;
+            products[index].price = price;
+            if (imageSrc) products[index].img = imageSrc; // Só troca a foto se uma nova foi escolhida
+            
+            alert('Produto atualizado com sucesso!');
+        } else {
+            // MODO NOVO PRODUTO
+            const newProd = {
+                id: Date.now(),
+                title: title,
+                desc: desc,
+                price: price,
+                img: imageSrc || "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500" // imagem padrão caso falte
+            };
+            products.push(newProd);
+            alert('Produto adicionado com sucesso!');
+        }
+
+        localStorage.setItem('dropship_products', JSON.stringify(products));
+        resetAdminForm();
+        renderProducts();
+        toggleModal('adminModal');
+    };
+
+    // Se escolheu uma nova foto, lê o arquivo. Se não, usa a lógica direto
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            save(event.target.result);
+        };
+        reader.readAsDataURL(file);
+    } else {
+        if (currentEditingProductId) {
+            save(null); // Mantém a imagem atual no modo edição
+        } else {
+            alert("Por favor, selecione uma imagem para o novo produto.");
+        }
+    }
+}
+
+// Função para resetar o formulário de volta para o padrão "Criar" ao fechar
+function resetAdminForm() {
+    currentEditingProductId = null;
+    document.getElementById('admin-form').reset();
+    document.getElementById('prod-img-file').required = true;
+    
+    document.querySelector('#adminModal h3').innerText = "Painel do Administrador";
+    const submitBtn = document.querySelector('#admin-form button[type="submit"]');
+    submitBtn.innerText = "Publicar Produto";
+    submitBtn.className = "w-full bg-cyan-600 text-white font-bold py-2.5 rounded-xl hover:bg-cyan-700 transition shadow";
+}
+        // Comando que inicia a leitura do arquivo de imagem
+        reader.readAsDataURL(file);
+    } else {
+        alert("Por favor, selecione uma imagem.");
+    }
+}
+
+        // Simular Frete
+        function calculateShipping(id) {
+            const cep = document.getElementById(`cep-${id}`).value;
+            const resultDiv = document.getElementById(`shipping-result-${id}`);
+            if(cep.length >= 8) {
+                resultDiv.innerText = "🚚 Frete Grátis (Envio Internacional)";
+                resultDiv.classList.remove('hidden');
+            } else {
+                alert('Digite um CEP válido para calcular.');
+            }
+        }
+
+        // Carrinho de Compras
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalContainer = document.getElementById('cart-total');
+            
+            if(cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Seu carrinho está vazio.</p>';
+                totalContainer.innerText = "R$ 0,00";
+                return;
+            }
+
+            let total = 0;
+            cartItemsContainer.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                        <div class="flex items-center space-x-3">
+                            <img src="${item.img}" class="w-12 h-12 object-cover rounded-lg">
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900 line-clamp-1">${item.title}</h4>
+                                <span class="text-xs text-cyan-600 font-semibold">R$ ${item.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition text-sm"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            }).join('');
+            
+            totalContainer.innerText = `R$ ${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Simulação bem simples do Carrossel (Troca de texto automática a cada 5s)
+        const carouselData = [
+            { title: "Carregador Ultra Rápido 65W", desc: "Carregue todos os seus dispositivos em tempo recorde com tecnologia de ponta." },
+            { title: "Smartwatch AMOLED Series 9", desc: "Tela de alta definição, notificações inteligentes e monitoramento de saúde completo." }
+        ];
+        let currentSlide = 0;
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % carouselData.length;
+            document.getElementById('carousel-title').innerText = carouselData[currentSlide].title;
+            document.getElementById('carousel-desc').innerText = carouselData[currentSlide].desc;
+        }, 5000);
+
+        // Renderizar ao carregar a página
+        renderProducts();
+    </script>
+</body>
+</html>
